@@ -6,41 +6,41 @@
 
 ## Architecture
 
-
-                                        Client
-                                        │
-                                        ▼
-                                ┌──────────────────┐
-                                │   API Gateway     │
-                                │      :3000        │
-                                └────────┬─────────┘
-                                        │
-                            ┌────────────┼────────────┐
-                            ▼            ▼            ▼
-                        Backend A    Backend B    Backend C
-                        :5001        :5002        :5003
-
+```text
+                         Client
+                           │
+                           ▼
+                 ┌──────────────────┐
+                 │   API Gateway     │
+                 │      :3000        │
+                 └────────┬─────────┘
+                          │
+             ┌────────────┼────────────┐
+             ▼            ▼            ▼
+        Backend A    Backend B    Backend C
+          :5001        :5002        :5003
+```
 
 ### Request Pipeline
 
-
-                        Request
-                        │
-                        ▼
-                        Rate Limiting
-                        │
-                        ▼
-                        Load Balancing
-                        │
-                        ▼
-                        Retry / Circuit Breaker
-                        │
-                        ▼
-                        Reverse Proxy
-                        │
-                        ▼
-                        Backend Service
-
+```text
+Request
+   │
+   ▼
+Rate Limiting
+   │
+   ▼
+Load Balancing
+   │
+   ▼
+Retry / Circuit Breaker
+   │
+   ▼
+Reverse Proxy
+   │
+   ▼
+Backend Service
+```
 
 ---
 
@@ -65,7 +65,7 @@
 
 ## Project Structure
 
-
+```text
 src/
 ├── gateway/          # Request pipeline & gateway server
 ├── load-balancer/    # Load-balancing strategies
@@ -84,7 +84,7 @@ examples/
 ├── backend-b/
 ├── backend-c/
 └── client/
-
+```
 
 ---
 
@@ -100,9 +100,17 @@ npm install
 
 ### 2. Start Backend Services
 
+Run each backend service in a separate terminal:
+
 ```bash
 npx ts-node examples/backend-a/server.ts
+```
+
+```bash
 npx ts-node examples/backend-b/server.ts
+```
+
+```bash
 npx ts-node examples/backend-c/server.ts
 ```
 
@@ -124,7 +132,7 @@ http://localhost:3000
 GET http://localhost:3000/health
 ```
 
-Send requests through the gateway and observe backend routing, rate limiting, and failover behavior.
+Send requests through the gateway to observe backend routing, rate limiting, and failover behavior.
 
 ---
 
@@ -137,7 +145,7 @@ The project follows a **modular, interface-driven architecture** using:
 - Dependency Injection
 - Separation of Concerns
 
-This makes individual components replaceable and the gateway easy to extend.
+This keeps components loosely coupled and makes the gateway easy to extend.
 
 ---
 

@@ -1,0 +1,51 @@
+services:
+
+  backend-a:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npx ts-node examples/backend-a/server.ts"
+    ports:
+      - "5001:5001"
+
+  backend-b:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npx ts-node examples/backend-b/server.ts"
+    ports:
+      - "5002:5002"
+
+  backend-c:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npx ts-node examples/backend-c/server.ts"
+    ports:
+      - "5003:5003"
+
+  gateway:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npx ts-node src/server.ts"
+    ports:
+      - "3000:3000"
+    environment:
+      GATEWAY_PORT: 3000
+      BACKEND_A_URL: http://backend-a:5001
+      BACKEND_B_URL: http://backend-b:5002
+      BACKEND_C_URL: http://backend-c:5003
+    depends_on:
+      - backend-a
+      - backend-b
+      - backend-c
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
